@@ -1,0 +1,456 @@
+/**
+ * Date picker + react-calendar: theme alignment and cross-browser fallbacks.
+ * Browsers without color-mix() use solid / accent fallbacks; enhanced in @supports.
+ */
+
+.react-date-picker-field.react-date-picker {
+  width: 100%;
+}
+
+.react-date-picker-field .react-date-picker__wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  background-color: var(--background);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  cursor: pointer;
+}
+
+.react-date-picker-field .react-date-picker__wrapper:focus-within {
+  border-color: var(--ring);
+  outline: none;
+  /* Fallback when color-mix() / oklch are unsupported */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28);
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+  .react-date-picker-field .react-date-picker__wrapper:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+  }
+}
+
+.react-date-picker-field--error .react-date-picker__wrapper {
+  border-color: var(--destructive) !important;
+}
+
+.react-date-picker-field--error .react-date-picker__wrapper:focus-within {
+  border-color: var(--destructive) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.28) !important;
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+  .react-date-picker-field--error .react-date-picker__wrapper:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 25%, transparent) !important;
+  }
+}
+
+.react-date-picker-field .react-date-picker__wrapper {
+  border-collapse: unset;
+}
+
+.react-date-picker-field .react-date-picker__inputGroup {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.react-date-picker-field .react-date-picker__inputGroup__input {
+  color: var(--foreground);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  font-family: inherit;
+}
+
+.react-date-picker-field .react-date-picker__inputGroup__input:invalid {
+  background: transparent;
+  color: inherit;
+}
+
+.react-date-picker-field .react-date-picker__inputGroup__placeholder {
+  color: var(--muted-foreground);
+}
+
+.react-date-picker-field .react-date-picker__inputGroup__divider {
+  color: var(--muted-foreground);
+  padding: 0 1px;
+  user-select: none;
+}
+
+.react-date-picker-field .react-date-picker__button {
+  background: transparent;
+  border: none;
+  padding: 0 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.react-date-picker-field .react-date-picker__button:hover {
+  color: var(--foreground);
+}
+
+.react-date-picker-field .react-date-picker__clear-button:hover svg,
+.react-date-picker-field .react-date-picker__clear-button:hover svg line,
+.react-date-picker-field .react-date-picker__clear-button:hover svg path {
+  stroke: var(--destructive) !important;
+  color: var(--destructive) !important;
+}
+
+.react-date-picker-field .react-date-picker__clear-button {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.react-date-picker-field .react-date-picker__wrapper:hover .react-date-picker__clear-button,
+.react-date-picker-field .react-date-picker__wrapper:focus-within .react-date-picker__clear-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Inline calendar under the input (Fit); width follows the field */
+.react-date-picker-field .react-date-picker__calendar {
+  z-index: 50;
+  width: 100% !important;
+  margin-top: 4px;
+}
+
+/* Portaled calendar: parent is full-screen layer — do not use width 100% here (JS sets width to match field) */
+.react-date-picker__calendar {
+  z-index: 50;
+  margin-top: 4px;
+}
+
+/* Open portaled calendar: width is set inline to match the input row */
+.react-date-picker__calendar--open {
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.react-date-picker-field .react-date-picker__calendar .react-calendar,
+.react-date-picker__calendar .react-calendar {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.react-date-picker__calendar--open .react-calendar {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.react-date-picker-field .react-calendar__navigation button,
+.react-date-picker__calendar .react-calendar__navigation button {
+  color: var(--foreground);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  min-width: 2rem;
+  font-size: 1rem;
+}
+
+.react-date-picker-field .react-calendar__navigation button:hover,
+.react-date-picker-field .react-calendar__navigation button:focus,
+.react-date-picker__calendar .react-calendar__navigation button:hover,
+.react-date-picker__calendar .react-calendar__navigation button:focus {
+  background-color: var(--muted);
+}
+
+.react-date-picker-field .react-calendar__month-view__weekdays,
+.react-date-picker__calendar .react-calendar__month-view__weekdays {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.react-date-picker-field .react-calendar__month-view__weekdays abbr,
+.react-date-picker__calendar .react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+
+.react-date-picker-field .react-calendar__tile,
+.react-date-picker__calendar .react-calendar__tile {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.25rem;
+  transition: background 0.12s;
+  cursor: pointer;
+}
+
+.react-date-picker-field .react-calendar__tile:hover,
+.react-date-picker__calendar .react-calendar__tile:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.react-date-picker-field .react-calendar__tile--now,
+.react-date-picker__calendar .react-calendar__tile--now {
+  background-color: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+
+  .react-date-picker-field .react-calendar__tile--now,
+  .react-date-picker__calendar .react-calendar__tile--now {
+    background-color: color-mix(in oklch, var(--primary) 12%, transparent);
+  }
+}
+
+.react-date-picker-field .react-calendar__tile--active,
+.react-date-picker-field .react-calendar__tile--hasActive,
+.react-date-picker__calendar .react-calendar__tile--active,
+.react-date-picker__calendar .react-calendar__tile--hasActive {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-weight: 600;
+}
+
+.react-date-picker-field .react-calendar__tile--active:hover,
+.react-date-picker__calendar .react-calendar__tile--active:hover {
+  filter: brightness(0.92);
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+
+  .react-date-picker-field .react-calendar__tile--active:hover,
+  .react-date-picker__calendar .react-calendar__tile--active:hover {
+    filter: none;
+    background-color: color-mix(in oklch, var(--primary) 85%, black) !important;
+  }
+}
+
+.react-date-picker-field .react-calendar__month-view__days__day--weekend,
+.react-date-picker__calendar .react-calendar__month-view__days__day--weekend {
+  color: var(--destructive);
+}
+
+.react-date-picker-field .react-calendar__month-view__days__day--neighboringMonth,
+.react-date-picker__calendar .react-calendar__month-view__days__day--neighboringMonth {
+  color: var(--muted-foreground);
+  opacity: 0.5;
+}
+
+.react-date-picker-field .react-calendar__tile:disabled,
+.react-date-picker-field .react-calendar__tile[disabled],
+.react-date-picker__calendar .react-calendar__tile:disabled,
+.react-date-picker__calendar .react-calendar__tile[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.react-date-picker-field.react-date-picker--disabled .react-date-picker__wrapper {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dark .react-date-picker-field .react-date-picker__wrapper {
+  background-color: var(--background);
+  border-color: var(--field-border);
+  color: var(--foreground);
+}
+
+.dark .react-date-picker-field .react-calendar,
+.dark .react-date-picker__calendar .react-calendar {
+  background-color: var(--popover);
+  border-color: var(--border);
+}
+
+.react-calendar-range.react-calendar {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: none;
+  font-family: inherit;
+  font-size: 0.875rem;
+  width: auto;
+  line-height: 1.5;
+}
+
+.react-calendar-range.react-calendar--doubleView {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.react-calendar-range .react-calendar__viewContainer {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.react-calendar-range .react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  height: 2rem;
+}
+
+.react-calendar-range .react-calendar__navigation button {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  min-width: 2rem;
+  padding: 0 0.25rem;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.react-calendar-range .react-calendar__navigation button:hover:not(:disabled),
+.react-calendar-range .react-calendar__navigation button:focus:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.react-calendar-range .react-calendar__navigation button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.react-calendar-range .react-calendar__month-view__weekdays {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.react-calendar-range .react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+
+.react-calendar-range .react-calendar__tile {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.25rem;
+  transition:
+    background 0.1s,
+    color 0.1s;
+  cursor: pointer;
+  text-align: center;
+}
+
+.react-calendar-range .react-calendar__tile:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.react-calendar-range .react-calendar__tile--now {
+  background-color: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.react-calendar-range .react-calendar__tile--range {
+  background-color: rgba(59, 130, 246, 0.12);
+  color: var(--primary);
+  border-radius: 0;
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+  .react-calendar-range .react-calendar__tile--now {
+    background-color: color-mix(in oklch, var(--primary) 12%, transparent);
+  }
+
+  .react-calendar-range .react-calendar__tile--range {
+    background-color: color-mix(in oklch, var(--primary) 15%, transparent);
+  }
+}
+
+.react-calendar-range .react-calendar__tile--rangeStart,
+.react-calendar-range .react-calendar__tile--rangeEnd {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.react-calendar-range .react-calendar__tile--active,
+.react-calendar-range .react-calendar__tile--hasActive {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-weight: 600;
+}
+
+.react-calendar-range .react-calendar__month-view__days__day--neighboringMonth {
+  color: var(--muted-foreground);
+  opacity: 0.45;
+}
+
+.react-calendar-range .react-calendar__month-view__days__day--weekend {
+  color: var(--destructive);
+}
+
+.react-calendar-range .react-calendar__tile:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dark .react-calendar-range.react-calendar {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+/* Touch / coarse pointers: larger tap targets (iOS, Android) */
+@media (pointer: coarse) {
+  .react-date-picker-field .react-date-picker__wrapper {
+    min-height: 2.75rem;
+  }
+
+  .react-date-picker-field .react-calendar__tile,
+  .react-date-picker__calendar .react-calendar__tile {
+    min-height: 2.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .react-date-picker-field .react-date-picker__button,
+  .react-date-picker-field .react-calendar__navigation button,
+  .react-date-picker__calendar .react-calendar__navigation button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  .react-calendar-range .react-calendar__tile {
+    min-height: 2.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
